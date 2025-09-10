@@ -1,0 +1,36 @@
+body {
+    background-color: black;
+    color: white;
+  }
+  .container {
+    max-width: 500px;
+    margin: auto;
+    padding-top: 50px;
+  }
+  .form-control {
+    background-color: black;
+    color: white;
+    border: 1px solid white;
+  }
+  .form-control::placeholder {
+    color: white;
+  }
+  .form-control:focus {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+  }
+  .btn {
+    margin-top: 20px;
+    background-color: white;
+    color: black;
+    width: 100%;
+  }
+
+  label{
+    font-weight: bold;
+    font-size: 20px;
+  }
+
+.div{
+    margin-top: 15px;
+}

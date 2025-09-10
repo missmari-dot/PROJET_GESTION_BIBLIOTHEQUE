@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Page de profil</title>
+    <link
+      href="{{ url_for('static', filename='css/bootstrap.min.css') }}"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/style.css') }}"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css"
+    />
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='images/logo.ico') }}"
+    />
+    <style>
+      .profile-pic {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+      }
+      .profile-info {
+        text-align: center;
+        margin-top: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>{% include 'header.html' %} {% include 'carousel.html' %}</header>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-4 profile-info">
+          {% if image_filename %}
+          <img
+            src="{{ url_for('static', filename='uploads/' + image_filename) }}"
+            alt="Profile Picture"
+          />
+
+          {% else %}
+          <img
+            src="{{ url_for('static', filename='default_profile_picture.jpg') }}"
+            alt="Default Profile Picture"
+          />
+          {% endif %}
+
+          <p><strong>Name</strong>: {{ current_user.name }}</p>
+
+          <p><strong>Username</strong>: {{ current_user.username }}</p>
+
+          <p><strong>Email</strong>: {{ current_user.email }}</p>
+
+          <p><strong>Adresse</strong>: {{ current_user.adresse }}</p>
+        </div>
+      </div>
+    </div>
+    <footer>{% include 'footer.html' %}</footer>
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+  </body>
+</html>

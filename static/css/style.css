@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+
+.carousel-item::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8); /* Couleur noire avec 50% d'opacité */
+}
+
+.fixed-text {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  text-align: left;
+  padding-left: 15px;
+  line-height: 2;
+  z-index: 10;
+  max-width: 50%; /* Limite la largeur du texte à 50% de l'écran */
+  font-size: 20px; /* Augmente la taille du texte */
+  font-family: "Poppins", sans-serif; /* Change la police en Poppins */
+
+  text-align: justify;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#carouselExampleIndicators {
+  position: relative;
+}
+
+.fixed-button {
+  position: absolute;
+  right: 20px;
+  bottom: 30px;
+  z-index: 10;
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  input[type="search"]:focus {
+    outline: none;
+    border: 2px solid black;
+    box-shadow: none;
+}
+
+

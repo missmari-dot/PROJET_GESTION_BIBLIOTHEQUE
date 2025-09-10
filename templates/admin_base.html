@@ -1,0 +1,319 @@
+<!-- home.html -->
+{% extends 'admin_index.html' %}
+
+{% block titre %}
+
+GESTION DU BIBLIOTHEQUE
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid col-sm-9" style="justify-content: center;margin-top: 60px;">
+  <!-- Crée un titre centré avec une alerte de couleur primaire -->
+  <h1 class="text-center alert alert-primary ">Gestion de bibliothéque</h1>
+  <div class="row">
+    <div class="col-sm-2"></div>
+
+    <!-- Le contenu principal de la page va ici -->
+    <div class="col-sm-9">
+      <!-- Crée un sous-titre avec un bouton pour ajouter un nouvel étudiant -->
+      <h2>
+        Liste des livres
+        <button
+          class="btn btn-primary float-right"
+          data-toggle="modal"
+          data-target="#myModal"
+        >
+          Ajouter un livre
+        </button>
+      </h2>
+      
+      <!-- Affiche les messages flash, qui sont des messages temporaires envoyés depuis le serveur -->
+      {%with messages = get_flashed_messages()%} {%if messages%} {% for message
+      in messages %}
+      <div class="alert alert-success alert-dismissable" role="alert">
+        <button
+          type="button"
+          class="close"
+          data-dismiss="alert"
+          aria-label="close"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        {{message}}
+      </div>
+      
+      {%endfor%} {%endif%} {%endwith%}
+
+      <!-- Modal pour entrer un nouvel étudiant -->
+      <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <!-- Titre du modal -->
+              <h5
+                class="modal-title text-primary"
+                style="align-content: center"
+              >
+                Ajouter un nouveau livre s'il vous plait
+              </h5>
+              <!-- Bouton pour fermer le modal -->
+              <button
+                type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            
+            <div class="modal-body">
+              <!-- Formulaire pour entrer les détails du nouvel étudiant -->
+              <form action="{{ url_for('insert')}}" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <div class="form-group">
+                        <label>ISBN</label>
+                        <input type="text" name="isbn" class="form-control" id="exampleFormControlInput1" placeholder="Saisir l'isbn" />
+                    </div>
+                
+                    <div class="form-group">
+                        <label>AUTHOR</label>
+                        <input type="text" name="author" class="form-control" id="exampleFormControlInput1" placeholder="Saisir l'autheur" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" class="form-control" id="exampleFormControlInput1" placeholder="Saisir le titre" />
+                    </div>
+                
+                    <div class="form-group">
+                        <label>PUBLICATION_DATE</label>
+                        <input name="publish" type="date" class="form-control" id="exampleFormControlInput1" placeholder="Saisir la date de publication" />
+                    </div>
+                
+                    <div class="form-group">
+                        <label>GENRE</label>
+                        <input name="genre" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Saisir le genre" />
+                    </div>
+                
+                    <div class="form-group">
+                        <label>NUMBER</label>
+                        <input name="number" type="number" class="form-control" id="exampleFormControlInput1" placeholder="Saisir le nombre de livre" />
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="status">STATUS</label>
+                        <select id="exampleFormControlInput1" name="status" class="form-control">
+                            <option value="">Choisir l'état</option>
+                            <option value="disponible">disponible</option>
+                            <option value="indisponible">indisponible</option>
+                        </select>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>IMAGE</label>
+                        <input name="image" type="file" class="form-control" id="exampleFormControlInput1" placeholder="Choisir l'image" />
+                    </div>
+                
+                    <div class="form-group">
+                        <label>DESCRIPTION</label>
+                        <textarea name="description" class="form-control" id="exampleFormControlTextarea1" placeholder="Saisir la description"></textarea>
+                    </div> 
+
+                <!-- Bouton pour soumettre le formulaire -->
+                <button type="submit" class="btn btn-primary mb-2">Enregistrer</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fin du modal pour entrer un nouvel étudiant -->
+
+      <!-- Tableau pour afficher la liste des étudiants -->
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th scope="col">Auteur</th>
+            <th scope="col">Titre</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Status</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Boucle sur chaque étudiant et affiche leurs détails dans le tableau -->
+          {% for livre in livres %}
+          <tr>
+            <td>{{livre.author}}</td>
+            <td>{{livre.title}}</td>
+            <td>{{livre.number}}</td>
+            <td>{{livre.status}}</td>
+            <td>
+              <!-- Bouton pour modifier les détails de l'étudiant -->
+              <a
+                href="/admin/update/{{livre.id}}"
+                class="btn btn-warning btn-sm"
+                data-toggle="modal"
+                data-target="#modaledit{{livre.id}}"
+                >Modifier</a
+              >
+              <!-- Bouton pour supprimer l'étudiant -->
+              <a
+                href="/admin/delete/{{livre.id}}"
+                onclick="return confirm('Vous etes sur pour la suppression ?')"
+                class="btn btn-danger btn-sm"
+                >Supprimer</a
+              >
+            </td>
+          </tr>
+
+          <!-- Modal pour modifier les détails de l'étudiant -->
+          <div id="modaledit{{livre.id}}" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <!-- Titre du modal -->
+                  <h5
+                    class="modal-title text-primary"
+                    style="align-content: center"
+                  >
+                    Mis à jour des détails du livre
+                  </h5>
+                  <!-- Bouton pour fermer le modal -->
+                  <button
+                    type="button"
+                    class="close"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+
+                <div class="modal-body">
+                  <!-- Formulaire pour modifier les détails de l'étudiant -->
+                  <form action="{{ url_for('update')}}" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="id" value="{{livre.id}}" />
+                    <div class="form-group">
+                      <label>ISBN</label>
+                      <input
+                        value="{{livre.isbn}}"
+                        type="text"
+                        name="isbn"
+                        class="form-control"
+                        id="exampleFormControlInput1"
+                        placeholder="Saisir l'isbn"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label>AUTHOR</label>
+                      <input
+                        value="{{livre.author}}"
+                        type="text"
+                        name="author"
+                        class="form-control"
+                        id="exampleFormControlInput1"
+                        placeholder="Saisir l'auteur"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                        <label>TITLE</label>
+                        <input
+                          value="{{livre.title}}"
+                          type="text"
+                          name="title"
+                          class="form-control"
+                          id="exampleFormControlInput1"
+                          placeholder="Saisir le titre"
+                        />
+                      </div>
+
+                    <div class="form-group">
+                      <label>PUBLICATION_DATE</label>
+                      <input
+                        value="{{livre.publication_date}}"
+                        name="publish"
+                        type="date"
+                        class="form-control"
+                        id="exampleFormControlInput1"
+                        placeholder="Saisir la date de publication"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label>GENRE</label>
+                      <input
+                        value="{{livre.genre}}"
+                        name="genre"
+                        type="text"
+                        class="form-control"
+                        id="exampleFormControlInput1"
+                        placeholder="Saisir le genre du livre"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label>NUMBER</label>
+                      <input
+                        value="{{livre.number}}"
+                        name="number"
+                        type="number"
+                        class="form-control"
+                        id="exampleFormControlInput1"
+                        placeholder="Saisir le nombre du livre"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">STATUS</label>
+                        <select id="exampleFormControlInput1" name="status" class="form-control">
+                            <option value="">Choisir l'état</option>
+                            <option value="disponible" {% if livre.status == 'disponible' %} selected {% endif %}>disponible</option>
+                            <option value="indisponible" {% if livre.status == 'indisponible' %} selected {% endif %}>indisponible</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>IMAGE</label>
+                        <input
+                          value="{{livre.image_filename}}"
+                          name="image"
+                          type="file"
+                          class="form-control"
+                          id="exampleFormControlInput1"
+                          placeholder="Choisir l'image du livre"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label>DESCRIPTION</label>
+                        <textarea name="description" class="form-control" id="exampleFormControlTextarea1" placeholder="Saisir la description">{{livre.description}}</textarea>
+                    </div>                    
+                    
+
+                    <!-- Bouton pour soumettre le formulaire -->
+                    <button type="submit" class="btn btn-success mb-2">
+                      Mis à jour
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fin du modal pour modifier les détails de l'étudiant -->
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <!-- Fin du contenu principal de la page -->
+    <div class="col-sm-2"></div>
+  </div>
+</div>
+{% endblock %}

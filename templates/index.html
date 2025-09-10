@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block titre %}{% endblock %}</title>
+    <link
+      href="{{ url_for('static', filename='css/bootstrap.min.css') }}"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/style.css') }}"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css"
+    />
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='images/logo.ico') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"
+    />
+    <script src="//code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="//code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  </head>
+  <body>
+    <header>{% include 'header.html' %} {% include 'carousel.html' %}</header>
+
+    <main>
+      <div class="container">
+        <div class="row">
+          {% for livre in livres %}
+          <div class="col-lg-4 mt-5 mb-5">
+            <div class="card" style="width: 18rem">
+              <img
+                src="{{ url_for('static', filename='uploads_livre/' + livre.image_filename) }}"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Titre: {{ livre.title }}</h5>
+                <p class="card-text">Auteur : {{ livre.author }}</p>
+                <p class="card-text">Description : {{ livre.description }}</p>
+                <p class="card-text">Isbn : {{ livre.isbn }}</p>
+
+                {% if not current_user.is_authenticated %}
+                <a
+                  href="{{ url_for('livre_detail', livre_id=livre.id) }}"
+                  class="btn border border-dark btn-outline-dark rounded-0"
+                  >Détails</a
+                >
+
+                {% elif current_user.is_authenticated and is_admin %}
+                <a
+                  href="{{ url_for('livre_detail', livre_id=livre.id) }}"
+                  class="btn border border-dark btn-outline-dark rounded-0 me-2"
+                  >Détails</a
+                >
+                {% else %}
+                <div class="d-flex justify-content-start">
+                  <a
+                    href="{{ url_for('livre_detail', livre_id=livre.id) }}"
+                    class="btn border border-dark btn-outline-dark rounded-0 me-2"
+                    >Détails</a
+                  >
+                  <form
+                    action="{{ url_for('emprunt', id_livre=livre.id) }}"
+                    method="post"
+                  >
+                    <button
+                      type="submit"
+                      class="btn border border-dark btn-outline-dark rounded-0"
+                      onclick="return confirm('Vous etes sur de votre choix ?')"
+                    >
+                      Emprunter
+                    </button>
+                  </form>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          {% endfor %}
+        </div>
+      </div>
+    </main>
+    <footer>{% include 'footer.html' %}</footer>
+    <script>
+      $(document).ready(function () {
+        var availableLanguages = [
+          "Python",
+          "JavaScript",
+          "Java",
+          "C#",
+          "C++",
+          "Ruby",
+          "Cybersécurité",
+          "Go",
+          // Ajoutez d'autres langages de programmation ici
+        ];
+        $("input[type='search']").autocomplete({
+          source: availableLanguages,
+        });
+      });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+  </body>
+</html>

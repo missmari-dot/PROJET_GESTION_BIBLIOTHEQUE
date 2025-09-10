@@ -1,0 +1,31 @@
+<!-- home.html -->
+{% extends 'detail.html' %} 
+{% block titre %} 
+BIBLIOTHEQUE 
+{% endblock %} 
+{% block content %}
+
+<div class="container">
+    <div class="row mt-5 mb-5">
+        <div class="col-lg-6">
+            <img src="{{ url_for('static', filename='uploads_livre/' + livre.image_filename) }}" class="img-fluid">
+        </div>
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Titre: {{ livre.title }}</h5>
+                    <p class="card-text">Auteur : {{ livre.author }}</p>
+                    <p class="card-text">Description : {{ livre.description }}</p>
+                    <p class="card-text">Date de publication : {{ livre.publication_date }}</p>
+                    <p class="card-text">Genre : {{ livre.genre }}</p>
+                    <p class="card-text">Isbn : {{ livre.isbn }}</p>
+                    <p class="card-text">Nombre : {{ livre.number }}</p>
+                    <p class="card-text">Status : {{ livre.status }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
